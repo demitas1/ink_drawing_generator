@@ -17,6 +17,7 @@ build/
 
 # Generated output
 output/
+output_test/
 
 # Settings overrides (keep settings_default.json)
 settings.json
