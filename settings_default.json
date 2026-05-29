@@ -1,0 +1,44 @@
+{
+  "output": {
+    "dir": "./output",
+    "count": 10,
+    "size": 512,
+    "seed": null,
+    "metadata": false
+  },
+  "composition": {
+    "modules": [
+      "L1", "L2", "L3",
+      "S1", "S2", "S3", "S4",
+      "A1", "A2", "A3", "A4",
+      "F1", "F2", "F3",
+      "P1", "P2", "P3", "P4"
+    ],
+    "max_modules": 5,
+    "min_modules": 2
+  },
+  "canvas": {
+    "background": [255, 255, 255],
+    "ink_color": [0, 0, 0]
+  },
+  "module_params": {
+    "L1": { "width_range": [1.0, 4.0], "length_range": [50, 400] },
+    "L2": { "width_range": [1.0, 4.0], "control_points": [3, 6] },
+    "L3": { "width_range": [1.0, 4.0], "vertex_count": [3, 8] },
+    "S1": { "gamma_range": [0.5, 3.0] },
+    "S2": { "threshold": 0.8, "alpha_min": 0.1, "noise_freq": 0.05 },
+    "S3": { "detect_radius": 10, "growth_rate": 1.5, "diffuse_sigma": 3.0 },
+    "S4": { "amplitude": [0.5, 3.0], "frequency": [0.01, 0.05], "octaves": 3 },
+    "A1": { "count": [3, 10], "spacing": [10, 60] },
+    "A2": { "rows": [2, 6], "cols": [2, 6], "spacing": [20, 80] },
+    "A3": { "count": [5, 20], "radius_range": [50, 200] },
+    "A4": { "branch_angle": [15, 45], "branch_ratio": [0.6, 0.8], "depth": [3, 6], "width_decay": [0.5, 0.75] },
+    "F1": { "scale": [100, 400], "octaves": 4, "line_density": [0.01, 0.05], "step_size": 3.0, "max_steps": 300 },
+    "F2": { "type": ["vortex", "wave", "parallel"], "line_density": [0.01, 0.05], "step_size": 3.0, "max_steps": 300 },
+    "F3": { "alpha_range": [0.2, 0.8] },
+    "P1": { "angle": [0, 180], "spacing": [5, 20], "length_jitter": 0.2 },
+    "P2": { "directions": [2, 4], "spacing": [5, 20] },
+    "P3": { "shape": ["sphere", "cylinder", "wave", "cone"], "spacing": [8, 25] },
+    "P4": { "density": [0.001, 0.01], "dot_radius": [1.0, 3.0] }
+  }
+}
