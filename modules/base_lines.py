@@ -21,10 +21,14 @@ class L1StraightLine(StrokeModule):
         dx = np.cos(angle) * length / 2
         dy = np.sin(angle) * length / 2
 
-        p0 = (cx - dx, cy - dy)
-        p1 = (cx + dx, cy + dy)
+        p0 = np.array([cx - dx, cy - dy])
+        p1 = np.array([cx + dx, cy + dy])
 
-        return [Stroke(points=[p0, p1], widths=[base_width, base_width])]
+        n_samples = int(np.clip(length / 5, 2, 400))
+        ts = np.linspace(0, 1, n_samples)
+        pts = [tuple((p0 + t * (p1 - p0)).tolist()) for t in ts]
+
+        return [Stroke(points=pts, widths=[base_width] * n_samples)]
 
 
 class L2BSplineCurve(StrokeModule):

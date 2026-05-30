@@ -87,7 +87,7 @@ python main.py --count 3 --modules L1 --seed 42 --output-dir ./output_test
 
 ---
 
-## Phase 3-3 — S1（筆圧シミュレーション）
+## ✅ Phase 3-3 — S1（筆圧シミュレーション）
 
 **目標**: ストローク両端が細くなり、中間部に微小な幅変動が乗ること
 
