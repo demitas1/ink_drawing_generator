@@ -184,6 +184,19 @@ pos_n' = pos_n + normal_n * Perlin(x_n * freq, y_n * freq) * amplitude
 - `frequency`：ノイズ周波数
 - `octaves`：ノイズオクターブ数
 
+#### S5 中間くびれ（Pinch）
+
+S1の逆効果。ストローク中間部を細くし、両端を太いまま保つ。
+
+```
+w(n) = w_base * (pinch_min + (1 - pinch_min) * |cos(π * n / N)| ^ γ)
+```
+
+- 両端（n=0, N-1）：`w_base * 1 = w_base`（変化なし）
+- 中間（n=N/2）：`w_base * pinch_min`
+- `pinch_min`：中間部の最小幅比率（0〜1、デフォルト 0.5）
+- `γ`（gamma）：大きいほどくびれが鋭くなる（推奨範囲：0.5〜3.0）
+
 ---
 
 ### カテゴリ：配置・構造（A系）

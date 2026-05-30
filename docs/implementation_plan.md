@@ -102,6 +102,22 @@ python main.py --count 3 --modules L1 L2 L3 S1 --seed 42
 
 ---
 
+## ✅ S5（中間くびれ）
+
+**目標**: ストローク中間部が細くなり、両端が太いまま保たれること
+
+| ファイル | 追加内容 |
+|---|---|
+| `modules/modifiers.py` | S5（`pinch_min + (1-pinch_min)*\|cos\|^γ` くびれ）|
+| `settings_default.json` | S5 パラメータ（`gamma_range`, `pinch_min`）追加 |
+
+**確認コマンド**:
+```bash
+.venv/bin/python main.py --count 3 --modules L1 S5 --seed 42
+```
+
+---
+
 ## Phase 3-4 — S4（ジッタ）
 
 **目標**: 点列が法線方向にランダムにブレて見えること
