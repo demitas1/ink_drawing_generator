@@ -41,7 +41,7 @@ python main.py --count 3 --modules L1 --seed 42 --output-dir ./output_test
 
 ---
 
-## Phase 3-1 — L2（B スプライン曲線）
+## ✅ Phase 3-1 — L2（B スプライン曲線）
 
 **目標**: なめらかな曲線が描画されること
 
@@ -51,12 +51,12 @@ python main.py --count 3 --modules L1 --seed 42 --output-dir ./output_test
 
 **確認コマンド**:
 ```bash
-python main.py --count 3 --modules L2 --seed 42
+.venv/bin/python main.py --count 3 --modules L2 --seed 42
 ```
 
 ---
 
-## Phase 3-2 — L3（折れ線）
+## ✅ Phase 3-2 — L3（折れ線）
 
 **目標**: 頂点で角をなす折れ線が描画されること
 
@@ -66,7 +66,23 @@ python main.py --count 3 --modules L2 --seed 42
 
 **確認コマンド**:
 ```bash
-python main.py --count 3 --modules L3 --seed 42
+.venv/bin/python main.py --count 3 --modules L3 --seed 42
+```
+
+---
+
+## ✅ L4（折れ曲線、PCHIP スプライン）
+
+**目標**: L3 と同じ頂点構造で、角を PCHIP スプラインでなだらかに接続した曲線が描画されること
+
+| ファイル | 追加内容 |
+|---|---|
+| `modules/base_lines.py` | L4（累積距離パラメータ + PchipInterpolator）|
+| `settings_default.json` | L4 パラメータ追加 |
+
+**確認コマンド**:
+```bash
+.venv/bin/python main.py --count 3 --modules L4 --seed 42
 ```
 
 ---

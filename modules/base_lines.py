@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.interpolate import splprep, splev
+from scipy.interpolate import splprep, splev, PchipInterpolator
 from modules.base import Stroke, StrokeModule
 
 
@@ -53,4 +53,63 @@ class L2BSplineCurve(StrokeModule):
 
         x_fine, y_fine = splev(np.linspace(0, 1, n_samples), tck)
         points = list(zip(x_fine.tolist(), y_fine.tolist()))
+        return [Stroke(points=points, widths=[base_width] * n_samples)]
+
+
+class L3Polyline(StrokeModule):
+    MODULE_ID = "L3"
+    CATEGORY = "L"
+
+    def generate(self, params, canvas_size, rng):
+        w, h = canvas_size
+        vc_range = params["vertex_count"]
+        width_range = params["width_range"]
+
+        n_vert = int(rng.integers(vc_range[0], vc_range[1] + 1))
+        base_width = rng.uniform(width_range[0], width_range[1])
+
+        vx = rng.uniform(0, w, size=n_vert)
+        vy = rng.uniform(0, h, size=n_vert)
+
+        points = []
+        for i in range(n_vert - 1):
+            x0, y0 = vx[i], vy[i]
+            x1, y1 = vx[i + 1], vy[i + 1]
+            seg_len = np.hypot(x1 - x0, y1 - y0)
+            n_seg = max(2, int(seg_len / 5))
+            is_last = (i == n_vert - 2)
+            ts = np.linspace(0, 1, n_seg, endpoint=is_last)
+            xs = x0 + ts * (x1 - x0)
+            ys = y0 + ts * (y1 - y0)
+            points.extend(zip(xs.tolist(), ys.tolist()))
+
+        return [Stroke(points=points, widths=[base_width] * len(points))]
+
+
+class L4BentCurve(StrokeModule):
+    MODULE_ID = "L4"
+    CATEGORY = "L"
+
+    def generate(self, params, canvas_size, rng):
+        w, h = canvas_size
+        vc_range = params["vertex_count"]
+        width_range = params["width_range"]
+
+        n_vert = int(rng.integers(vc_range[0], vc_range[1] + 1))
+        base_width = rng.uniform(width_range[0], width_range[1])
+
+        vx = rng.uniform(0, w, size=n_vert)
+        vy = rng.uniform(0, h, size=n_vert)
+
+        # 累積距離パラメータ（頂点間の実距離を反映し形状の歪みを防ぐ）
+        dists = np.concatenate([[0], np.cumsum(np.hypot(np.diff(vx), np.diff(vy)))])
+        total_len = dists[-1]
+
+        interp_x = PchipInterpolator(dists, vx)
+        interp_y = PchipInterpolator(dists, vy)
+
+        n_samples = int(np.clip(total_len / 5, 20, 400))
+        t_fine = np.linspace(0, total_len, n_samples)
+        points = list(zip(interp_x(t_fine).tolist(), interp_y(t_fine).tolist()))
+
         return [Stroke(points=points, widths=[base_width] * n_samples)]

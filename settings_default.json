@@ -8,7 +8,7 @@
   },
   "composition": {
     "modules": [
-      "L1", "L2", "L3",
+      "L1", "L2", "L3", "L4",
       "S1", "S2", "S3", "S4",
       "A1", "A2", "A3", "A4",
       "F1", "F2", "F3",
@@ -25,6 +25,7 @@
     "L1": { "width_range": [1.0, 4.0], "length_range": [50, 400] },
     "L2": { "width_range": [1.0, 4.0], "control_points": [3, 6] },
     "L3": { "width_range": [1.0, 4.0], "vertex_count": [3, 8] },
+    "L4": { "width_range": [1.0, 4.0], "vertex_count": [3, 8] },
     "S1": { "gamma_range": [0.5, 3.0] },
     "S2": { "threshold": 0.8, "alpha_min": 0.1, "noise_freq": 0.05 },
     "S3": { "detect_radius": 10, "growth_rate": 1.5, "diffuse_sigma": 3.0 },
